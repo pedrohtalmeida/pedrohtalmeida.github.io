@@ -11,25 +11,16 @@
         }
 
         :root {
-            --bg-color: #f4f6f9;
-            /* Fundo principal claro suave */
-            --card-bg: #ffffff;
-            /* Cartões em branco puro */
-            --subcard-bg: #f8fafc;
-            /* Sub-cartões cinza muito claro */
+            --bg-color: #f4f6f9;             /* Fundo principal claro suave */
+            --card-bg: #ffffff;              /* Cartões em branco puro */
+            --subcard-bg: #f8fafc;           /* Sub-cartões cinza muito claro */
             --header-bg: rgba(255, 255, 255, 0.96);
-            --primary-color: #0f172a;
-            /* Títulos em azul-ardósia escuro */
-            --text-color: #334155;
-            /* Texto principal cinza-escuro */
-            --muted-text: #64748b;
-            /* Texto secundário */
-            --accent-color: #1d4ed8;
-            /* Azul profissional (destaques e bordas) */
-            --accent-dark: #1e3a8a;
-            /* Azul-marinho profundo */
-            --accent-soft: #eff6ff;
-            /* Azul muito suave para fundos */
+            --primary-color: #0f172a;        /* Títulos em azul-ardósia escuro */
+            --text-color: #334155;           /* Texto principal cinza-escuro */
+            --muted-text: #64748b;           /* Texto secundário */
+            --accent-color: #1d4ed8;         /* Azul profissional (destaques e bordas) */
+            --accent-dark: #1e3a8a;          /* Azul-marinho profundo */
+            --accent-soft: #eff6ff;          /* Azul muito suave para fundos */
             --accent-glow: rgba(29, 78, 216, 0.14);
             --accent-glow-strong: rgba(29, 78, 216, 0.28);
             --border-light: #e2e8f0;
@@ -379,45 +370,24 @@
         }
 
         /* CORES POR CATEGORIA — ÁREAS DE FOCO */
-        .theme-erp .cat-label {
-            color: #1d4ed8;
-        }
-
-        .theme-erp .cat-dot {
-            background: #2563eb;
-            box-shadow: 0 0 6px rgba(37, 99, 235, 0.5);
-        }
-
+        .theme-erp .cat-label { color: #1d4ed8; }
+        .theme-erp .cat-dot { background: #2563eb; box-shadow: 0 0 6px rgba(37, 99, 235, 0.5); }
         .theme-erp .tag-pill {
             background: #eff6ff;
             color: #1e40af;
             border-color: #bfdbfe;
         }
 
-        .theme-qa .cat-label {
-            color: #047857;
-        }
-
-        .theme-qa .cat-dot {
-            background: #10b981;
-            box-shadow: 0 0 6px rgba(16, 185, 129, 0.5);
-        }
-
+        .theme-qa .cat-label { color: #047857; }
+        .theme-qa .cat-dot { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.5); }
         .theme-qa .tag-pill {
             background: #ecfdf5;
             color: #065f46;
             border-color: #a7f3d0;
         }
 
-        .theme-infra .cat-label {
-            color: #b45309;
-        }
-
-        .theme-infra .cat-dot {
-            background: #f59e0b;
-            box-shadow: 0 0 6px rgba(245, 158, 11, 0.5);
-        }
-
+        .theme-infra .cat-label { color: #b45309; }
+        .theme-infra .cat-dot { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.5); }
         .theme-infra .tag-pill {
             background: #fffbeb;
             color: #92400e;
@@ -425,52 +395,31 @@
         }
 
         /* CORES POR CATEGORIA — LINGUAGENS E FERRAMENTAS */
-        .theme-lang .cat-label {
-            color: #6d28d9;
-        }
-
-        .theme-lang .cat-dot {
-            background: #7c3aed;
-            box-shadow: 0 0 6px rgba(124, 58, 237, 0.5);
-        }
-
+        .theme-lang .cat-label { color: #6d28d9; }
+        .theme-lang .cat-dot { background: #7c3aed; box-shadow: 0 0 6px rgba(124, 58, 237, 0.5); }
         .theme-lang .tag-pill {
             background: #f5f3ff;
             color: #5b21b6;
             border-color: #ddd6fe;
         }
 
-        .theme-web .cat-label {
-            color: #0e7490;
-        }
-
-        .theme-web .cat-dot {
-            background: #06b6d4;
-            box-shadow: 0 0 6px rgba(6, 182, 212, 0.5);
-        }
-
+        .theme-web .cat-label { color: #0e7490; }
+        .theme-web .cat-dot { background: #06b6d4; box-shadow: 0 0 6px rgba(6, 182, 212, 0.5); }
         .theme-web .tag-pill {
             background: #ecfeff;
             color: #155e75;
             border-color: #a5f3fc;
         }
 
-        .theme-db .cat-label {
-            color: #be123c;
-        }
-
-        .theme-db .cat-dot {
-            background: #e11d48;
-            box-shadow: 0 0 6px rgba(225, 29, 72, 0.5);
-        }
-
+        .theme-db .cat-label { color: #be123c; }
+        .theme-db .cat-dot { background: #e11d48; box-shadow: 0 0 6px rgba(225, 29, 72, 0.5); }
         .theme-db .tag-pill {
             background: #fff1f2;
             color: #9f1239;
             border-color: #fecdd3;
         }
 
-        /* LISTAS DE PROJETOS / IDIOMAS */
+        /* LISTAS DE IDIOMAS */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -509,6 +458,103 @@
 
         .skill-card strong {
             color: var(--primary-color);
+        }
+
+        /* CARTÕES DE PROJETOS ENRIQUECIDOS */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-card {
+            background: var(--subcard-bg);
+            padding: 22px;
+            border: 1px solid var(--border-light);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+            border-color: #bfdbfe;
+            box-shadow: 0 8px 20px var(--accent-glow);
+            background-color: #ffffff;
+        }
+
+        .project-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 1.06rem;
+            color: var(--primary-color);
+        }
+
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .project-badge {
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 12px;
+            background-color: var(--accent-soft);
+            color: var(--accent-dark);
+            border: 1px solid #bfdbfe;
+        }
+
+        .project-badge.secondary {
+            background-color: #f1f5f9;
+            color: var(--muted-text);
+            border-color: var(--border-light);
+        }
+
+        .project-desc {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-color);
+            line-height: 1.55;
+        }
+
+        .project-techs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .project-tech {
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: var(--primary-color);
+            border: 1px solid var(--border-light);
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.88rem;
+            margin-top: 4px;
+            align-self: flex-start;
         }
 
         /* EXPERIÊNCIA PROFISSIONAL */
@@ -808,15 +854,8 @@
 
         /* ANIMAÇÃO DA SETA DE DESLIZE NO TELEMÓVEL */
         @keyframes nudgeRight {
-
-            0%,
-            100% {
-                transform: translateX(0);
-            }
-
-            50% {
-                transform: translateX(3px);
-            }
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(3px); }
         }
 
         /* ADAPTAÇÃO PARA TELEMÓVEIS (MENU COMPLETO COM INDICADOR VISUAL DE DESLIZE) */
@@ -894,8 +933,7 @@
                 width: 100%;
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-                /* Firefox */
+                scrollbar-width: none; /* Firefox */
                 gap: 8px;
                 padding-bottom: 4px;
                 padding-right: 36px;
@@ -903,8 +941,7 @@
             }
 
             nav ul::-webkit-scrollbar {
-                display: none;
-                /* Chrome / Safari */
+                display: none; /* Chrome / Safari */
             }
 
             nav ul li {
@@ -1011,8 +1048,8 @@
             body {
                 background: #ffffff !important;
                 color: #0f172a !important;
-                font-size: 8.8pt !important;
-                line-height: 1.35 !important;
+                font-size: 8.6pt !important;
+                line-height: 1.32 !important;
                 -webkit-print-color-adjust: exact;
                 print-color-adjust: exact;
             }
@@ -1037,80 +1074,80 @@
                 box-shadow: none !important;
                 border: 1px solid #cbd5e1 !important;
                 border-top: 2.5px solid var(--accent-color) !important;
-                padding: 10px 14px !important;
-                margin-bottom: 8px !important;
+                padding: 9px 13px !important;
+                margin-bottom: 7px !important;
                 break-inside: auto !important;
                 page-break-inside: auto !important;
             }
 
             .profile-header {
                 gap: 14px !important;
-                margin-bottom: 8px !important;
+                margin-bottom: 6px !important;
             }
 
             .profile-photo {
-                width: 72px !important;
-                height: 72px !important;
+                width: 68px !important;
+                height: 68px !important;
             }
 
             .profile-title h1 {
-                font-size: 1.35rem !important;
+                font-size: 1.3rem !important;
                 margin-bottom: 2px !important;
             }
 
             .subtitle {
-                font-size: 0.85rem !important;
+                font-size: 0.84rem !important;
             }
 
             .about-text {
-                font-size: 0.84rem !important;
-                margin: 4px 0 !important;
-                line-height: 1.35 !important;
+                font-size: 0.82rem !important;
+                margin: 3px 0 !important;
+                line-height: 1.32 !important;
             }
 
             .interest-highlight {
-                margin-top: 8px !important;
-                padding: 8px 12px !important;
+                margin-top: 6px !important;
+                padding: 7px 11px !important;
             }
 
             .interest-highlight p {
-                font-size: 0.84rem !important;
+                font-size: 0.82rem !important;
             }
 
             h2 {
-                font-size: 1.05rem !important;
-                padding-bottom: 4px !important;
-                margin-bottom: 8px !important;
+                font-size: 1.02rem !important;
+                padding-bottom: 3px !important;
+                margin-bottom: 6px !important;
             }
 
             h2::after {
-                margin-top: 4px !important;
-                margin-bottom: -6px !important;
+                margin-top: 3px !important;
+                margin-bottom: -5px !important;
                 height: 2px !important;
             }
 
             .categories-split {
                 grid-template-columns: 1fr 1fr !important;
-                gap: 10px !important;
-                margin-top: 8px !important;
+                gap: 8px !important;
+                margin-top: 6px !important;
             }
 
             .category-column {
-                padding: 10px 12px !important;
-                gap: 8px !important;
+                padding: 8px 11px !important;
+                gap: 6px !important;
             }
 
             .column-header {
-                font-size: 0.9rem !important;
-                padding-bottom: 4px !important;
+                font-size: 0.88rem !important;
+                padding-bottom: 3px !important;
             }
 
             .cat-block {
-                gap: 4px !important;
+                gap: 3px !important;
             }
 
             .cat-label {
-                font-size: 0.68rem !important;
+                font-size: 0.66rem !important;
             }
 
             .tags-wrap {
@@ -1118,75 +1155,115 @@
             }
 
             .tag-pill {
-                padding: 2px 8px !important;
-                font-size: 0.74rem !important;
+                padding: 2px 7px !important;
+                font-size: 0.72rem !important;
             }
 
             .exp-card {
-                padding: 8px 12px !important;
-                margin-bottom: 7px !important;
+                padding: 7px 11px !important;
+                margin-bottom: 6px !important;
                 box-shadow: none !important;
                 break-inside: avoid;
             }
 
             .exp-card h3 {
-                font-size: 0.92rem !important;
+                font-size: 0.9rem !important;
                 margin-bottom: 2px !important;
             }
 
             .exp-company,
             .exp-desc,
             .exp-list {
-                font-size: 0.82rem !important;
-                margin-bottom: 4px !important;
+                font-size: 0.8rem !important;
+                margin-bottom: 3px !important;
             }
 
             .exp-list li {
                 margin-bottom: 2px !important;
             }
 
+            .projects-grid {
+                grid-template-columns: 1fr 1fr !important;
+                gap: 7px !important;
+                margin-top: 6px !important;
+            }
+
+            .project-card {
+                padding: 7px 11px !important;
+                gap: 5px !important;
+                box-shadow: none !important;
+                break-inside: avoid;
+            }
+
+            .project-card h3 {
+                font-size: 0.86rem !important;
+                margin-bottom: 2px !important;
+            }
+
+            .project-desc {
+                font-size: 0.76rem !important;
+                line-height: 1.28 !important;
+            }
+
+            .project-meta,
+            .project-techs {
+                gap: 3px !important;
+                margin-bottom: 3px !important;
+            }
+
+            .project-badge,
+            .project-tech {
+                font-size: 0.66rem !important;
+                padding: 1px 6px !important;
+            }
+
+            .project-link {
+                font-size: 0.76rem !important;
+                margin-top: 2px !important;
+            }
+
             .skills-grid {
                 grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
-                gap: 8px !important;
-                margin-top: 8px !important;
+                gap: 7px !important;
+                margin-top: 6px !important;
             }
 
             .skill-card {
-                padding: 8px 12px !important;
+                padding: 7px 11px !important;
                 box-shadow: none !important;
                 break-inside: avoid;
             }
 
             .skill-card h3 {
-                font-size: 0.88rem !important;
-                margin-bottom: 3px !important;
+                font-size: 0.86rem !important;
+                margin-bottom: 2px !important;
             }
 
             .skill-card p {
-                font-size: 0.78rem !important;
+                font-size: 0.76rem !important;
             }
 
-            #formacao>div {
-                margin-bottom: 8px !important;
+            #formacao > div {
+                margin-bottom: 6px !important;
             }
 
             #formacao h3 {
-                font-size: 0.92rem !important;
+                font-size: 0.9rem !important;
                 margin-bottom: 2px !important;
             }
 
             #formacao p {
-                font-size: 0.82rem !important;
+                font-size: 0.8rem !important;
             }
 
             .contact-bar {
-                gap: 8px !important;
-                margin-top: 8px !important;
+                gap: 7px !important;
+                margin-top: 6px !important;
             }
 
             .contact-pill {
-                padding: 5px 10px !important;
-                font-size: 0.8rem !important;
+                padding: 4px 9px !important;
+                font-size: 0.78rem !important;
             }
 
             a {
@@ -1411,23 +1488,105 @@
         <!-- SECÇÃO: PROJETOS DESTACADOS -->
         <section id="projetos">
             <h2>Projetos Académicos Destacados</h2>
-            <p class="about-text" style="margin-bottom: 20px;">
+            <p class="about-text" style="margin-bottom: 18px;">
                 Projetos desenvolvidos no âmbito da Licenciatura em Engenharia Informática Aplicada (ESTGA):
             </p>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <h3>SaúdeDigital — Portal de Partilha Clínica</h3>
-                    <p style="margin-bottom: 12px;">Plataforma web Full-Stack para gestão centralizada, visualização de
-                        relatórios PDF e partilha segura de exames médicos.</p>
-                    <a href="https://github.com/pedrohtalmeida/SaudeDigital" target="_blank">Ver Repositório no
-                        GitHub&nbsp;&rarr;</a>
+
+            <div class="projects-grid">
+                <!-- PROJETO 1: SAÚDEDIGITAL -->
+                <div class="project-card">
+                    <div>
+                        <h3>SaúdeDigital — Portal de Partilha Clínica</h3>
+                        <div class="project-meta">
+                            <span class="project-badge">Projeto de Grupo</span>
+                            <span class="project-badge secondary">Plataforma Web &amp; Cloud</span>
+                        </div>
+                        <p class="project-desc">
+                            Plataforma web Full-Stack para gestão centralizada e registo clínico do paciente, com controlo de permissões, visualização de relatórios PDF, base de dados relacional na nuvem e partilha segura de exames médicos.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-techs" style="margin-bottom: 12px;">
+                            <span class="project-tech">Node.js</span>
+                            <span class="project-tech">Express</span>
+                            <span class="project-tech">MySQL / Sequelize</span>
+                            <span class="project-tech">HTML / CSS / JS</span>
+                            <span class="project-tech">Cloud</span>
+                        </div>
+                        <a href="https://github.com/pedrohtalmeida/SaudeDigital" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
+                    </div>
                 </div>
-                <div class="skill-card">
-                    <h3>PTDA — Gestão de Stock</h3>
-                    <p style="margin-bottom: 12px;">Aplicação desenvolvida em equipa para controlo de inventário,
-                        registo de movimentos e gestão de armazém.</p>
-                    <a href="https://github.com/pedrohtalmeida/GestorStock.git" target="_blank">Ver Repositório no
-                        GitHub&nbsp;&rarr;</a>
+
+                <!-- PROJETO 2: HAPROXY GATEWAY PROJECT -->
+                <div class="project-card">
+                    <div>
+                        <h3>HA Gateway &amp; Portal Redundante</h3>
+                        <div class="project-meta">
+                            <span class="project-badge">Projeto de Grupo</span>
+                            <span class="project-badge secondary">Infraestruturas &amp; Alta Disponibilidade</span>
+                        </div>
+                        <p class="project-desc">
+                            Ambiente de infraestrutura com tolerância a falhas em máquinas virtuais via Vagrant, <em>failover</em> automático com Keepalived (VRRP), balanceamento de carga com HAProxy, contentorização Docker e persistência de dados em MariaDB e Redis.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-techs" style="margin-bottom: 12px;">
+                            <span class="project-tech">Keepalived (VRRP)</span>
+                            <span class="project-tech">HAProxy</span>
+                            <span class="project-tech">Docker</span>
+                            <span class="project-tech">NGINX</span>
+                            <span class="project-tech">MariaDB / Redis</span>
+                            <span class="project-tech">Vagrant</span>
+                        </div>
+                        <a href="https://github.com/pedrohtalmeida/-HAProxy-Gateway-Project.git" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
+                    </div>
+                </div>
+
+                <!-- PROJETO 3: EIA_SI (SAFEDISPATCH) -->
+                <div class="project-card">
+                    <div>
+                        <h3>SafeDispatch — Mensagens Seguras E2E</h3>
+                        <div class="project-meta">
+                            <span class="project-badge">Projeto de Grupo</span>
+                            <span class="project-badge secondary">Segurança &amp; Redes</span>
+                        </div>
+                        <p class="project-desc">
+                            Plataforma de comunicação com encriptação ponto a ponto (E2E), estabelecimento de sessão (<em>handshake</em>) seguro via X25519/Ed25519, cifra simétrica AES-GCM, derivação de chaves com HKDF e servidores de retransmissão TCP dedicados.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-techs" style="margin-bottom: 12px;">
+                            <span class="project-tech">Java</span>
+                            <span class="project-tech">X25519 / Ed25519</span>
+                            <span class="project-tech">AES-GCM</span>
+                            <span class="project-tech">HKDF</span>
+                            <span class="project-tech">Sockets TCP</span>
+                        </div>
+                        <a href="https://github.com/pedrohtalmeida/EIA_SI.git" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
+                    </div>
+                </div>
+
+                <!-- PROJETO 4: PTDA GESTÃO DE STOCK -->
+                <div class="project-card">
+                    <div>
+                        <h3>PTDA — Gestão de Stock</h3>
+                        <div class="project-meta">
+                            <span class="project-badge">Projeto de Grupo</span>
+                            <span class="project-badge secondary">Engenharia de Software</span>
+                        </div>
+                        <p class="project-desc">
+                            Aplicação desenvolvida em equipa para controlo de inventário, registo de entradas e saídas, gestão de armazém e relatórios operacionais com persistência em base de dados relacional.
+                        </p>
+                    </div>
+                    <div>
+                        <div class="project-techs" style="margin-bottom: 12px;">
+                            <span class="project-tech">Java</span>
+                            <span class="project-tech">SQL</span>
+                            <span class="project-tech">Modelação de Dados</span>
+                            <span class="project-tech">Git</span>
+                        </div>
+                        <a href="https://github.com/pedrohtalmeida/GestorStock.git" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
+                    </div>
                 </div>
             </div>
         </section>
