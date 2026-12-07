@@ -192,9 +192,20 @@
             transform: translateX(4px);
         }
 
+        /* Competências e Idiomas ficam só no menu lateral.
+           Quando o menu lateral desaparece (ecrãs mais pequenos), voltam ao menu de cima
+           para continuarem acessíveis. */
+        nav ul li.nav-extra {
+            display: none;
+        }
+
         @media (max-width: 1360px) {
             .floating-sidebar {
                 display: none;
+            }
+
+            nav ul li.nav-extra {
+                display: list-item;
             }
         }
 
@@ -1423,11 +1434,11 @@
             <div class="nav-scroll-wrapper" id="navScrollWrapper">
                 <ul id="navMenuList">
                     <li><a href="#sobre">Sobre Mim</a></li>
-                    <li><a href="#competencias">Competências</a></li>
+                    <li class="nav-extra"><a href="#competencias">Competências</a></li>
                     <li><a href="#experiencia">Experiência</a></li>
                     <li><a href="#projetos">Projetos</a></li>
                     <li><a href="#formacao">Formação</a></li>
-                    <li><a href="#idiomas">Idiomas</a></li>
+                    <li class="nav-extra"><a href="#idiomas">Idiomas</a></li>
                     <li><a href="#contacto">Contacto</a></li>
                 </ul>
                 <div class="nav-scroll-hint" aria-hidden="true"><span>&rsaquo;</span></div>
