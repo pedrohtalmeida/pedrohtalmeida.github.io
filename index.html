@@ -14,7 +14,7 @@
             --bg-color: #f4f6f9;             /* Fundo principal claro suave */
             --card-bg: #ffffff;              /* Cartões em branco puro */
             --subcard-bg: #f8fafc;           /* Sub-cartões cinza muito claro */
-            --header-bg: rgba(255, 255, 255, 0.94);
+            --header-bg: rgba(255, 255, 255, 0.96);
             --primary-color: #0f172a;        /* Títulos em azul-ardósia escuro */
             --text-color: #334155;           /* Texto principal cinza-escuro */
             --muted-text: #64748b;           /* Texto secundário */
@@ -70,6 +70,16 @@
             color: var(--primary-color);
             letter-spacing: 0.3px;
             white-space: nowrap;
+        }
+
+        .nav-scroll-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-scroll-hint {
+            display: none;
         }
 
         nav ul {
@@ -554,6 +564,104 @@
             color: #ffffff;
         }
 
+        /* FORMULÁRIO DE CONTACTO DIRETO */
+        .contact-form-box {
+            margin-top: 24px;
+            padding: 22px;
+            background: var(--subcard-bg);
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+        }
+
+        .contact-form-box h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.05rem;
+            color: var(--primary-color);
+        }
+
+        .contact-form-box p {
+            margin: 0 0 16px 0;
+            font-size: 0.9rem;
+            color: var(--muted-text);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        @media (max-width: 640px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            margin-bottom: 14px;
+        }
+
+        .form-row .form-group {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 10px 12px;
+            border: 1px solid var(--border-light);
+            border-radius: 6px;
+            background-color: #ffffff;
+            color: var(--primary-color);
+            font-family: inherit;
+            font-size: 0.92rem;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .form-group textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .btn-submit {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 2px 8px var(--accent-glow);
+            transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--accent-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px var(--accent-glow-strong);
+        }
+
         /* LINKS E RODAPÉ */
         a {
             color: var(--accent-color);
@@ -579,7 +687,13 @@
             font-size: 0.9rem;
         }
 
-        /* ADAPTAÇÃO PARA TELEMÓVEIS (MENU COMPLETO COM DESLIZE HORIZONTAL) */
+        /* ANIMAÇÃO DA SETA DE DESLIZE NO TELEMÓVEL */
+        @keyframes nudgeRight {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(3px); }
+        }
+
+        /* ADAPTAÇÃO PARA TELEMÓVEIS (MENU COMPLETO COM INDICADOR VISUAL DE DESLIZE) */
         @media (max-width: 880px) {
             nav {
                 flex-direction: column;
@@ -600,6 +714,56 @@
                 display: inline-flex;
             }
 
+            .nav-scroll-wrapper {
+                width: 100%;
+                position: relative;
+            }
+
+            /* Gradiente suave + seta à direita para indicar que há mais secções */
+            .nav-scroll-wrapper::after {
+                content: "";
+                position: absolute;
+                right: 0;
+                top: 0;
+                bottom: 4px;
+                width: 48px;
+                background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.98) 70%);
+                pointer-events: none;
+                transition: opacity 0.25s ease;
+            }
+
+            .nav-scroll-hint {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                position: absolute;
+                right: 2px;
+                top: 50%;
+                transform: translateY(-55%);
+                width: 24px;
+                height: 24px;
+                border-radius: 50%;
+                background-color: var(--accent-soft);
+                color: var(--accent-color);
+                border: 1px solid #bfdbfe;
+                font-size: 0.95rem;
+                font-weight: 700;
+                box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+                pointer-events: none;
+                z-index: 5;
+                transition: opacity 0.25s ease;
+            }
+
+            .nav-scroll-hint span {
+                display: inline-block;
+                animation: nudgeRight 1.3s infinite ease-in-out;
+            }
+
+            .nav-scroll-wrapper.scrolled-end::after,
+            .nav-scroll-wrapper.scrolled-end .nav-scroll-hint {
+                opacity: 0;
+            }
+
             nav ul {
                 width: 100%;
                 overflow-x: auto;
@@ -607,6 +771,7 @@
                 scrollbar-width: none; /* Firefox */
                 gap: 8px;
                 padding-bottom: 4px;
+                padding-right: 36px; /* Deixa ver parte da próxima secção sem tapar */
                 justify-content: flex-start;
             }
 
@@ -725,6 +890,7 @@
             .back-to-top,
             .btn-pdf,
             .pdf-action,
+            .contact-form-box,
             footer {
                 display: none !important;
             }
@@ -745,7 +911,6 @@
                 page-break-inside: auto !important;
             }
 
-            /* Cabeçalho e foto mais compactos no PDF */
             .profile-header {
                 gap: 14px !important;
                 margin-bottom: 8px !important;
@@ -792,7 +957,6 @@
                 height: 2px !important;
             }
 
-            /* Competências lado a lado e compactas */
             .categories-split {
                 grid-template-columns: 1fr 1fr !important;
                 gap: 10px !important;
@@ -826,7 +990,6 @@
                 font-size: 0.74rem !important;
             }
 
-            /* Experiência, Projetos, Formação e Idiomas compactos */
             .exp-card {
                 padding: 8px 12px !important;
                 margin-bottom: 7px !important;
@@ -914,15 +1077,18 @@
                 </button>
             </div>
 
-            <ul>
-                <li><a href="#sobre">Sobre Mim</a></li>
-                <li><a href="#competencias">Competências</a></li>
-                <li><a href="#experiencia">Experiência</a></li>
-                <li><a href="#projetos">Projetos</a></li>
-                <li><a href="#formacao">Formação</a></li>
-                <li><a href="#idiomas">Idiomas</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
+            <div class="nav-scroll-wrapper" id="navScrollWrapper">
+                <ul id="navMenuList">
+                    <li><a href="#sobre">Sobre Mim</a></li>
+                    <li><a href="#competencias">Competências</a></li>
+                    <li><a href="#experiencia">Experiência</a></li>
+                    <li><a href="#projetos">Projetos</a></li>
+                    <li><a href="#formacao">Formação</a></li>
+                    <li><a href="#idiomas">Idiomas</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <div class="nav-scroll-hint" aria-hidden="true"><span>&rsaquo;</span></div>
+            </div>
 
             <button type="button" class="btn-pdf btn-pdf-desktop" onclick="window.print()" title="Guardar ou Imprimir CV em PDF">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1167,7 +1333,7 @@
             </div>
         </section>
 
-        <!-- SECÇÃO: CONTACTO -->
+        <!-- SECÇÃO: CONTACTO + FORMULÁRIO DIRETO -->
         <section id="contacto">
             <h2>Contactos</h2>
             <p>Disponível para oportunidades de <strong>estágio curricular</strong>:</p>
@@ -1189,6 +1355,46 @@
                     Transferir / Imprimir PDF
                 </button>
             </div>
+
+            <!-- FORMULÁRIO DE ENVIO DIRETO PARA O EMAIL -->
+            <div class="contact-form-box">
+                <h3>Enviar Mensagem Direta</h3>
+                <p>Preencha o formulário abaixo para entrar em contacto diretamente comigo por email.</p>
+
+                <form action="https://formsubmit.co/phtalmeida18@ua.pt" method="POST">
+                    <!-- Configurações FormSubmit -->
+                    <input type="hidden" name="_subject" value="Novo Contacto via Portfólio — Pedro Almeida">
+                    <input type="hidden" name="_captcha" value="false">
+                    <input type="hidden" name="_template" value="table">
+                    <input type="text" name="_honey" style="display:none">
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Nome / Empresa *</label>
+                            <input type="text" id="nome" name="Nome" placeholder="Ex.: Ana Silva — RH" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">O seu Email *</label>
+                            <input type="email" id="email" name="Email" placeholder="exemplo@empresa.pt" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="assunto">Assunto</label>
+                        <input type="text" id="assunto" name="Assunto" placeholder="Ex.: Oportunidade de Estágio Curricular">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem *</label>
+                        <textarea id="mensagem" name="Mensagem" placeholder="Escreva aqui a sua mensagem..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-submit">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        Enviar Mensagem
+                    </button>
+                </form>
+            </div>
         </section>
 
     </div>
@@ -1200,22 +1406,40 @@
     <!-- BOTÃO VOLTAR AO TOPO -->
     <a href="#" class="back-to-top" title="Voltar ao topo">&#8593;</a>
 
-    <!-- SCRIPT PARA MOSTRAR/ESCONDER A SETA CONSOANTE A SECÇÃO -->
+    <!-- SCRIPTS DE INTERATIVIDADE -->
     <script>
+        // Mostrar/esconder botão Voltar ao Topo
         const backToTopBtn = document.querySelector('.back-to-top');
         const targetSection = document.getElementById('competencias');
 
         window.addEventListener('scroll', () => {
             if (!targetSection) return;
-
             const sectionTop = targetSection.getBoundingClientRect().top;
-
             if (sectionTop <= 150) {
                 backToTopBtn.classList.add('show');
             } else {
                 backToTopBtn.classList.remove('show');
             }
         });
+
+        // Esconder indicador de deslize do menu móvel quando chegar ao fim
+        const navScrollWrapper = document.getElementById('navScrollWrapper');
+        const navMenuList = document.getElementById('navMenuList');
+
+        if (navMenuList && navScrollWrapper) {
+            const checkNavScrollEnd = () => {
+                const maxScroll = navMenuList.scrollWidth - navMenuList.clientWidth;
+                if (maxScroll <= 5 || navMenuList.scrollLeft >= maxScroll - 8) {
+                    navScrollWrapper.classList.add('scrolled-end');
+                } else {
+                    navScrollWrapper.classList.remove('scrolled-end');
+                }
+            };
+
+            navMenuList.addEventListener('scroll', checkNavScrollEnd);
+            window.addEventListener('resize', checkNavScrollEnd);
+            checkNavScrollEnd();
+        }
     </script>
 </body>
 
