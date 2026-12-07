@@ -375,27 +375,68 @@
             cursor: default;
         }
 
-        /* DOIS TONS: AZUL PARA ÁREAS DE FOCO, ARDÓSIA PARA TECNOLOGIAS */
-        .theme-area .cat-label { color: var(--accent-color); }
-        .theme-area .cat-dot { background: var(--accent-color); }
-        .theme-area .tag-pill {
-            background: var(--accent-soft);
+        /* CORES POR CATEGORIA — ÁREAS DE FOCO */
+        .theme-erp .cat-label { color: #1d4ed8; }
+        .theme-erp .cat-dot { background: #2563eb; box-shadow: 0 0 6px rgba(37, 99, 235, 0.5); }
+        .theme-erp .tag-pill {
+            background: #eff6ff;
             color: #1e40af;
             border-color: #bfdbfe;
         }
 
-        .theme-area .tag-pill.primary {
-            background: var(--accent-color);
+        .theme-erp .tag-pill.primary {
+            background: #1d4ed8;
             color: #ffffff;
-            border-color: var(--accent-color);
+            border-color: #1d4ed8;
         }
 
-        .theme-tech .cat-label { color: #475569; }
-        .theme-tech .cat-dot { background: #64748b; }
-        .theme-tech .tag-pill {
-            background: #ffffff;
-            color: var(--primary-color);
-            border-color: #cbd5e1;
+        .theme-qa .cat-label { color: #047857; }
+        .theme-qa .cat-dot { background: #10b981; box-shadow: 0 0 6px rgba(16, 185, 129, 0.5); }
+        .theme-qa .tag-pill {
+            background: #ecfdf5;
+            color: #065f46;
+            border-color: #a7f3d0;
+        }
+
+        .theme-infra .cat-label { color: #b45309; }
+        .theme-infra .cat-dot { background: #f59e0b; box-shadow: 0 0 6px rgba(245, 158, 11, 0.5); }
+        .theme-infra .tag-pill {
+            background: #fffbeb;
+            color: #92400e;
+            border-color: #fde68a;
+        }
+
+        /* CORES POR CATEGORIA — LINGUAGENS E FERRAMENTAS */
+        .theme-lang .cat-label { color: #6d28d9; }
+        .theme-lang .cat-dot { background: #7c3aed; box-shadow: 0 0 6px rgba(124, 58, 237, 0.5); }
+        .theme-lang .tag-pill {
+            background: #f5f3ff;
+            color: #5b21b6;
+            border-color: #ddd6fe;
+        }
+
+        .theme-web .cat-label { color: #0e7490; }
+        .theme-web .cat-dot { background: #06b6d4; box-shadow: 0 0 6px rgba(6, 182, 212, 0.5); }
+        .theme-web .tag-pill {
+            background: #ecfeff;
+            color: #155e75;
+            border-color: #a5f3fc;
+        }
+
+        .theme-db .cat-label { color: #be123c; }
+        .theme-db .cat-dot { background: #e11d48; box-shadow: 0 0 6px rgba(225, 29, 72, 0.5); }
+        .theme-db .tag-pill {
+            background: #fff1f2;
+            color: #9f1239;
+            border-color: #fecdd3;
+        }
+
+        .theme-tools .cat-label { color: #4338ca; }
+        .theme-tools .cat-dot { background: #6366f1; box-shadow: 0 0 6px rgba(99, 102, 241, 0.5); }
+        .theme-tools .tag-pill {
+            background: #eef2ff;
+            color: #3730a3;
+            border-color: #c7d2fe;
         }
 
         /* LISTAS DE IDIOMAS */
@@ -439,7 +480,7 @@
             color: var(--primary-color);
         }
 
-        /* CARTÕES DE PROJETOS ENRIQUECIDOS */
+        /* CARTÕES DE PROJETOS (COMPACTOS, COM COR POR PROJETO) */
         .projects-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -454,73 +495,24 @@
         }
 
         .project-card {
-            background: var(--subcard-bg);
-            padding: 22px;
+            --pc: #1d4ed8;
+            --pc-soft: #eff6ff;
+            --pc-border: #bfdbfe;
+            background: #ffffff;
+            padding: 20px 22px;
             border: 1px solid var(--border-light);
-            border-left: 3px solid var(--accent-color);
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+            border-top: 4px solid var(--pc);
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
             gap: 12px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
         .project-card:hover {
             transform: translateY(-4px);
-            border-color: #bfdbfe;
-            box-shadow: 0 8px 20px var(--accent-glow);
-            background-color: #ffffff;
-        }
-
-        .project-card h3 {
-            margin: 0 0 8px 0;
-            font-size: 1.06rem;
-            color: var(--primary-color);
-        }
-
-        .project-meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 10px;
-        }
-
-        .project-badge {
-            font-size: 0.74rem;
-            font-weight: 700;
-            padding: 3px 9px;
-            border-radius: 12px;
-            background-color: var(--accent-soft);
-            color: var(--accent-dark);
-            border: 1px solid #bfdbfe;
-        }
-
-        .project-badge.secondary {
-            background-color: #f1f5f9;
-            color: var(--muted-text);
-            border-color: var(--border-light);
-        }
-
-        .project-desc {
-            margin: 0;
-            font-size: 0.9rem;
-            color: var(--text-color);
-            line-height: 1.55;
-        }
-
-        .project-role {
-            margin: 10px 0 0 0;
-            font-size: 0.88rem;
-            color: var(--text-color);
-            line-height: 1.5;
-            padding-left: 10px;
-            border-left: 2px solid #bfdbfe;
-        }
-
-        .project-role strong {
-            color: var(--accent-dark);
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
         }
 
         /* Se o número de projetos for ímpar, o último ocupa a largura toda */
@@ -528,11 +520,114 @@
             grid-column: 1 / -1;
         }
 
+        .pc-web   { --pc: #0891b2; --pc-soft: #ecfeff; --pc-border: #a5f3fc; }
+        .pc-infra { --pc: #d97706; --pc-soft: #fffbeb; --pc-border: #fde68a; }
+        .pc-sec   { --pc: #e11d48; --pc-soft: #fff1f2; --pc-border: #fecdd3; }
+        .pc-soft  { --pc: #7c3aed; --pc-soft: #f5f3ff; --pc-border: #ddd6fe; }
+        .pc-ai    { --pc: #059669; --pc-soft: #ecfdf5; --pc-border: #a7f3d0; }
+
+        .project-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .project-icon {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: var(--pc-soft);
+            border: 1px solid var(--pc-border);
+            color: var(--pc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .project-card h3 {
+            margin: 0;
+            font-size: 1.08rem;
+            line-height: 1.25;
+            color: var(--primary-color);
+        }
+
+        .project-kicker {
+            display: block;
+            margin-top: 2px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--pc);
+        }
+
+        .project-desc {
+            margin: 0;
+            font-size: 0.92rem;
+            color: var(--text-color);
+            line-height: 1.5;
+        }
+
+        .project-role {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--muted-text);
+            margin-right: 2px;
+        }
+
+        .role-chip {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: var(--pc);
+            color: #ffffff;
+        }
+
+        .project-details summary {
+            cursor: pointer;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--pc);
+            list-style: none;
+        }
+
+        .project-details summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .project-details summary::before {
+            content: "+ ";
+        }
+
+        .project-details[open] summary::before {
+            content: "− ";
+        }
+
+        .project-details ul {
+            margin: 8px 0 0 0;
+            padding-left: 18px;
+            font-size: 0.86rem;
+            color: var(--text-color);
+        }
+
+        .project-details li {
+            margin-bottom: 3px;
+        }
+
         .project-techs {
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-top: 4px;
+            margin-top: auto;
         }
 
         .project-tech {
@@ -540,18 +635,21 @@
             font-weight: 600;
             padding: 3px 9px;
             border-radius: 6px;
-            background-color: #ffffff;
+            background: var(--pc-soft);
             color: var(--primary-color);
-            border: 1px solid var(--border-light);
+            border: 1px solid var(--pc-border);
         }
 
         .project-link {
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 7px;
             font-size: 0.88rem;
-            margin-top: 4px;
             align-self: flex-start;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-light);
+            width: 100%;
+            border-bottom: none;
         }
 
         /* EXPERIÊNCIA PROFISSIONAL */
@@ -1173,31 +1271,48 @@
 
             .project-card {
                 padding: 7px 11px !important;
-                gap: 5px !important;
+                gap: 4px !important;
                 box-shadow: none !important;
+                border-top-width: 2.5px !important;
                 break-inside: avoid;
             }
 
+            .project-icon {
+                width: 26px !important;
+                height: 26px !important;
+                border-radius: 6px !important;
+            }
+
+            .project-icon svg {
+                width: 14px !important;
+                height: 14px !important;
+            }
+
+            .project-top {
+                gap: 8px !important;
+            }
+
             .project-card h3 {
-                font-size: 0.86rem !important;
-                margin-bottom: 2px !important;
+                font-size: 0.88rem !important;
+            }
+
+            .project-kicker {
+                font-size: 0.7rem !important;
+                margin-top: 0 !important;
             }
 
             .project-desc {
-                font-size: 0.76rem !important;
-                line-height: 1.28 !important;
+                font-size: 0.78rem !important;
+                line-height: 1.3 !important;
             }
 
-            /* No PDF os badges ("Projeto de Grupo"...) ocupam espaço sem acrescentar muito */
-            .project-meta {
-                display: none !important;
+            .role-label {
+                font-size: 0.64rem !important;
             }
 
-            /* As tecnologias já estão na secção de competências e o papel de cada projeto
-               diz o essencial; no PDF, cortar isto mantém o CV em 2 páginas sem encolher a letra */
-            .project-techs,
-            #projetos > .about-text {
-                display: none !important;
+            .role-chip {
+                font-size: 0.7rem !important;
+                padding: 1px 7px !important;
             }
 
             .project-tech {
@@ -1205,15 +1320,23 @@
                 padding: 1px 6px !important;
             }
 
-            .project-role {
-                font-size: 0.76rem !important;
-                margin-top: 4px !important;
-                line-height: 1.3 !important;
+            .project-techs {
+                gap: 3px !important;
+            }
+
+            .project-details,
+            #projetos > .about-text {
+                display: none !important;
             }
 
             .project-link {
-                font-size: 0.76rem !important;
-                margin-top: 2px !important;
+                font-size: 0.74rem !important;
+                padding-top: 3px !important;
+            }
+
+            .project-link svg {
+                width: 11px !important;
+                height: 11px !important;
             }
 
             .skills-grid {
@@ -1384,7 +1507,7 @@
                 <div class="category-column">
                     <h3 class="column-header">Perfil Profissional & Áreas de Foco</h3>
 
-                    <div class="cat-block theme-area">
+                    <div class="cat-block theme-erp">
                         <span class="cat-label"><span class="cat-dot"></span>Área Principal — SAP</span>
                         <div class="tags-wrap">
                             <span class="tag-pill primary">SAP — Gestão</span>
@@ -1394,7 +1517,7 @@
                         </div>
                     </div>
 
-                    <div class="cat-block theme-area">
+                    <div class="cat-block theme-qa">
                         <span class="cat-label"><span class="cat-dot"></span>Cloud & Qualidade</span>
                         <div class="tags-wrap">
                             <span class="tag-pill">Cloud & Infraestruturas</span>
@@ -1404,7 +1527,7 @@
                         </div>
                     </div>
 
-                    <div class="cat-block theme-area">
+                    <div class="cat-block theme-infra">
                         <span class="cat-label"><span class="cat-dot"></span>Dados, IA & Desenvolvimento</span>
                         <div class="tags-wrap">
                             <span class="tag-pill">Engenharia de IA</span>
@@ -1419,7 +1542,7 @@
                 <div class="category-column" id="tecnologias">
                     <h3 class="column-header">Linguagens & Ferramentas</h3>
 
-                    <div class="cat-block theme-tech">
+                    <div class="cat-block theme-lang">
                         <span class="cat-label"><span class="cat-dot"></span>Linguagens de Programação</span>
                         <div class="tags-wrap">
                             <span class="tag-pill">Java</span>
@@ -1431,7 +1554,7 @@
                         </div>
                     </div>
 
-                    <div class="cat-block theme-tech">
+                    <div class="cat-block theme-web">
                         <span class="cat-label"><span class="cat-dot"></span>Web</span>
                         <div class="tags-wrap">
                             <span class="tag-pill">HTML</span>
@@ -1443,7 +1566,7 @@
                         </div>
                     </div>
 
-                    <div class="cat-block theme-tech">
+                    <div class="cat-block theme-db">
                         <span class="cat-label"><span class="cat-dot"></span>Bases de Dados</span>
                         <div class="tags-wrap">
                             <span class="tag-pill">MySQL</span>
@@ -1454,7 +1577,7 @@
                         </div>
                     </div>
 
-                    <div class="cat-block theme-tech">
+                    <div class="cat-block theme-tools">
                         <span class="cat-label"><span class="cat-dot"></span>Infraestrutura & Ferramentas</span>
                         <div class="tags-wrap">
                             <span class="tag-pill">Linux</span>
@@ -1526,129 +1649,86 @@
 
             <div class="projects-grid">
                 <!-- PROJETO 1: SAÚDEDIGITAL -->
-                <div class="project-card">
-                    <div>
-                        <h3>SaúdeDigital — Portal de Partilha Clínica</h3>
-                        <div class="project-meta">
-                            <span class="project-badge">Projeto de Grupo</span>
-                            <span class="project-badge secondary">Plataforma Web &amp; Cloud</span>
+                <div class="project-card pc-web">
+                    <div class="project-top">
+                        <div class="project-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                        <div>
+                            <h3>SaúdeDigital</h3>
+                            <span class="project-kicker">Plataforma Web &amp; Cloud · Grupo</span>
                         </div>
-                        <p class="project-desc">
-                            Plataforma web Full-Stack para gestão centralizada e registo clínico do paciente, com controlo de permissões, visualização de relatórios PDF, base de dados relacional na nuvem e partilha segura de exames médicos.
-                        </p>
-                        <p class="project-role"><strong>O meu papel:</strong> desenvolvimento do frontend e do backend.</p>
                     </div>
-                    <div>
-                        <div class="project-techs" style="margin-bottom: 12px;">
-                            <span class="project-tech">Node.js</span>
-                            <span class="project-tech">Express</span>
-                            <span class="project-tech">MySQL / Sequelize</span>
-                            <span class="project-tech">HTML / CSS / JS</span>
-                            <span class="project-tech">Cloud</span>
-                        </div>
-                        <a href="https://github.com/pedrohtalmeida/SaudeDigital" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
-                    </div>
+                    <p class="project-desc">Portal de registo clínico com controlo de permissões, relatórios em PDF e partilha segura de exames.</p>
+                    <div class="project-role"><span class="role-label">O meu papel</span><span class="role-chip">Frontend</span><span class="role-chip">Backend</span></div>
+                    <div class="project-techs"><span class="project-tech">Node.js</span><span class="project-tech">Express</span><span class="project-tech">MySQL</span><span class="project-tech">Cloud</span></div>
+                    <a href="https://github.com/pedrohtalmeida/SaudeDigital" target="_blank" class="project-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Ver código no GitHub&nbsp;&rarr;</a>
                 </div>
 
-                <!-- PROJETO 2: HAPROXY GATEWAY PROJECT -->
-                <div class="project-card">
-                    <div>
-                        <h3>HA Gateway &amp; Portal Redundante</h3>
-                        <div class="project-meta">
-                            <span class="project-badge">Projeto de Grupo</span>
-                            <span class="project-badge secondary">Infraestruturas &amp; Alta Disponibilidade</span>
+                <!-- PROJETO 2: HA GATEWAY -->
+                <div class="project-card pc-infra">
+                    <div class="project-top">
+                        <div class="project-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><line x1="6" y1="6.5" x2="6.01" y2="6.5"/><line x1="6" y1="17.5" x2="6.01" y2="17.5"/></svg></div>
+                        <div>
+                            <h3>HA Gateway</h3>
+                            <span class="project-kicker">Infraestruturas &amp; Alta Disponibilidade · Grupo</span>
                         </div>
-                        <p class="project-desc">
-                            Ambiente de infraestrutura com tolerância a falhas em máquinas virtuais via Vagrant, <em>failover</em> automático com Keepalived (VRRP), balanceamento de carga com HAProxy, contentorização Docker e persistência de dados em MariaDB e Redis.
-                        </p>
-                        <p class="project-role"><strong>O meu papel:</strong> frontend, backend e configuração da infraestrutura cloud.</p>
                     </div>
-                    <div>
-                        <div class="project-techs" style="margin-bottom: 12px;">
-                            <span class="project-tech">Keepalived (VRRP)</span>
-                            <span class="project-tech">HAProxy</span>
-                            <span class="project-tech">Docker</span>
-                            <span class="project-tech">NGINX</span>
-                            <span class="project-tech">MariaDB / Redis</span>
-                            <span class="project-tech">Vagrant</span>
-                        </div>
-                        <a href="https://github.com/pedrohtalmeida/-HAProxy-Gateway-Project" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
-                    </div>
+                    <p class="project-desc">Infraestrutura tolerante a falhas, com <em>failover</em> automático, balanceamento de carga e serviços em contentores.</p>
+                    <div class="project-role"><span class="role-label">O meu papel</span><span class="role-chip">Frontend</span><span class="role-chip">Backend</span><span class="role-chip">Cloud</span></div>
+                    <div class="project-techs"><span class="project-tech">HAProxy</span><span class="project-tech">Keepalived</span><span class="project-tech">Docker</span><span class="project-tech">NGINX</span><span class="project-tech">Vagrant</span></div>
+                    <a href="https://github.com/pedrohtalmeida/-HAProxy-Gateway-Project" target="_blank" class="project-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Ver código no GitHub&nbsp;&rarr;</a>
                 </div>
 
-                <!-- PROJETO 3: EIA_SI (SAFEDISPATCH) -->
-                <div class="project-card">
-                    <div>
-                        <h3>SafeDispatch — Mensagens Seguras E2E</h3>
-                        <div class="project-meta">
-                            <span class="project-badge">Projeto de Grupo</span>
-                            <span class="project-badge secondary">Segurança &amp; Redes</span>
+                <!-- PROJETO 3: SAFEDISPATCH -->
+                <div class="project-card pc-sec">
+                    <div class="project-top">
+                        <div class="project-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+                        <div>
+                            <h3>SafeDispatch</h3>
+                            <span class="project-kicker">Segurança &amp; Redes · Grupo</span>
                         </div>
-                        <p class="project-desc">
-                            Mensageiro com encriptação ponto a ponto (E2E), composto por um cliente e um servidor de retransmissão (<em>relay</em>) TCP.
-                        </p>
-                        <p class="project-role"><strong>O meu papel:</strong> desenvolvi o cliente em Java (JCA), com identidade persistente cifrada (PBKDF2 + AES-GCM), verificação de contactos por TOFU e códigos de verificação, e um <em>ratchet</em> de chaves simétricas com HKDF implementado de raiz (RFC 5869), com testes automáticos.</p>
                     </div>
-                    <div>
-                        <div class="project-techs" style="margin-bottom: 12px;">
-                            <span class="project-tech">Java (JCA)</span>
-                            <span class="project-tech">AES-GCM</span>
-                            <span class="project-tech">PBKDF2</span>
-                            <span class="project-tech">HKDF (RFC 5869)</span>
-                            <span class="project-tech">TOFU</span>
-                            <span class="project-tech">Testes Automáticos</span>
-                        </div>
-                        <a href="https://github.com/pedrohtalmeida/EIA_SI" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
-                    </div>
+                    <p class="project-desc">Mensageiro com encriptação ponto a ponto (E2E), com cliente e servidor de retransmissão TCP.</p>
+                    <div class="project-role"><span class="role-label">O meu papel</span><span class="role-chip">Cliente Java</span></div>
+                    <details class="project-details">
+                        <summary>O que desenvolvi</summary>
+                        <ul>
+                            <li>Identidade persistente cifrada (PBKDF2 + AES-GCM)</li>
+                            <li>Verificação de contactos por TOFU e códigos de verificação</li>
+                            <li><em>Ratchet</em> de chaves simétricas com HKDF implementado de raiz (RFC 5869)</li>
+                            <li>Testes automáticos</li>
+                        </ul>
+                    </details>
+                    <div class="project-techs"><span class="project-tech">Java (JCA)</span><span class="project-tech">AES-GCM</span><span class="project-tech">PBKDF2</span><span class="project-tech">HKDF</span></div>
+                    <a href="https://github.com/pedrohtalmeida/EIA_SI" target="_blank" class="project-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Ver código no GitHub&nbsp;&rarr;</a>
                 </div>
 
                 <!-- PROJETO 4: PTDA GESTÃO DE STOCK -->
-                <div class="project-card">
-                    <div>
-                        <h3>PTDA — Gestão de Stock</h3>
-                        <div class="project-meta">
-                            <span class="project-badge">Projeto de Grupo</span>
-                            <span class="project-badge secondary">Engenharia de Software</span>
+                <div class="project-card pc-soft">
+                    <div class="project-top">
+                        <div class="project-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="M3 8l9 5 9-5"/><path d="M12 13v8"/></svg></div>
+                        <div>
+                            <h3>Gestão de Stock (PTDA)</h3>
+                            <span class="project-kicker">Engenharia de Software · Grupo</span>
                         </div>
-                        <p class="project-desc">
-                            Aplicação desenvolvida em equipa para controlo de inventário, registo de entradas e saídas, gestão de armazém e relatórios operacionais com persistência em base de dados relacional.
-                        </p>
-                        <p class="project-role"><strong>O meu papel:</strong> frontend, backend e base de dados.</p>
                     </div>
-                    <div>
-                        <div class="project-techs" style="margin-bottom: 12px;">
-                            <span class="project-tech">Java</span>
-                            <span class="project-tech">SQL</span>
-                            <span class="project-tech">Modelação de Dados</span>
-                            <span class="project-tech">Git</span>
-                        </div>
-                        <a href="https://github.com/pedrohtalmeida/GestorStock" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
-                    </div>
+                    <p class="project-desc">Controlo de inventário com entradas e saídas, gestão de armazém e relatórios.</p>
+                    <div class="project-role"><span class="role-label">O meu papel</span><span class="role-chip">Frontend</span><span class="role-chip">Backend</span><span class="role-chip">Base de Dados</span></div>
+                    <div class="project-techs"><span class="project-tech">Java</span><span class="project-tech">SQL</span><span class="project-tech">Git</span></div>
+                    <a href="https://github.com/pedrohtalmeida/GestorStock" target="_blank" class="project-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Ver código no GitHub&nbsp;&rarr;</a>
                 </div>
 
                 <!-- PROJETO 5: IA — PLANEAMENTO DE TRAJETOS -->
-                <div class="project-card">
-                    <div>
-                        <h3>Planeamento de Trajetos com IA — Dijkstra &amp; A*</h3>
-                        <div class="project-meta">
-                            <span class="project-badge">Projeto em Par</span>
-                            <span class="project-badge secondary">Inteligência Artificial</span>
+                <div class="project-card pc-ai">
+                    <div class="project-top">
+                        <div class="project-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></svg></div>
+                        <div>
+                            <h3>Planeamento de Trajetos com IA</h3>
+                            <span class="project-kicker">Inteligência Artificial · Par</span>
                         </div>
-                        <p class="project-desc">
-                            Planeador em grelha 2D com Dijkstra e A* (4 e 8 direções, várias heurísticas), aplicado a circuitos reais de Fórmula 1: o utilizador conduz uma volta e agentes de IA melhoram-na por etapas com A*, incluindo um agente que descobre a pista em tempo real e aprende com as próprias voltas. Inclui testes automáticos, experiências em Jupyter e processamento paralelo.
-                        </p>
                     </div>
-                    <div>
-                        <div class="project-techs" style="margin-bottom: 12px;">
-                            <span class="project-tech">Python</span>
-                            <span class="project-tech">A* / Dijkstra</span>
-                            <span class="project-tech">NumPy</span>
-                            <span class="project-tech">pandas</span>
-                            <span class="project-tech">Matplotlib</span>
-                            <span class="project-tech">Jupyter</span>
-                        </div>
-                        <a href="https://github.com/pedrohtalmeida/IA_Planeamento_Trajetos" target="_blank" class="project-link">Ver Repositório no GitHub&nbsp;&rarr;</a>
-                    </div>
+                    <p class="project-desc">Agentes de IA que melhoram voltas em circuitos reais de Fórmula 1 com A* e aprendem com as próprias voltas.</p>
+                    <div class="project-techs"><span class="project-tech">Python</span><span class="project-tech">A* / Dijkstra</span><span class="project-tech">NumPy</span><span class="project-tech">pandas</span><span class="project-tech">Jupyter</span></div>
+                    <a href="https://github.com/pedrohtalmeida/IA_Planeamento_Trajetos" target="_blank" class="project-link"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg> Ver código no GitHub&nbsp;&rarr;</a>
                 </div>
             </div>
         </section>
