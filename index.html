@@ -514,11 +514,12 @@
             grid-column: 1 / -1;
         }
 
-        .pc-web   { --pc: #0891b2; --pc-soft: #ecfeff; --pc-border: #a5f3fc; }
-        .pc-infra { --pc: #d97706; --pc-soft: #fffbeb; --pc-border: #fde68a; }
-        .pc-sec   { --pc: #e11d48; --pc-soft: #fff1f2; --pc-border: #fecdd3; }
-        .pc-soft  { --pc: #7c3aed; --pc-soft: #f5f3ff; --pc-border: #ddd6fe; }
-        .pc-ai    { --pc: #059669; --pc-soft: #ecfdf5; --pc-border: #a7f3d0; }
+        /* Todos os projetos com o mesmo azul do resto do site */
+        .pc-web, .pc-infra, .pc-sec, .pc-soft, .pc-ai {
+            --pc: #1d4ed8;
+            --pc-soft: #eff6ff;
+            --pc-border: #bfdbfe;
+        }
 
         .project-top {
             display: flex;
